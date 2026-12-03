@@ -62,6 +62,21 @@ body {
   color: #FFFFFF;
 }
 
+/* Preserve clean mouse clicks while guaranteeing visible keyboard focus rings across themes */
+:is(a, button, input, select, textarea, summary, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 2px;
+}
+
+html.light :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #0066FF;
+  outline-offset: 2px;
+}
+
 /* Custom editorial typography utility classes */
 .font-display {
   font-family: var(--font-bricolage), sans-serif;

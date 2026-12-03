@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     title: `Services & Solutions — ${DEVELOPER_INFO.technicalIdentity}`,
     description:
       "Explore full-stack engineering services and bespoke digital system scopes built with Next.js, TypeScript, and Django.",
+    url: "/services",
     images: [{ url: "/projects/al-umaima-ecommerce.png" }],
   },
 };

@@ -26,6 +26,8 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("home");
   const [istTime, setIstTime] = useState<string>("");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closedByEscapeRef = useRef(false);
+  const wasMobileMenuOpenRef = useRef(false);
 
   useEffect(() => {
     const updateTime = () => {
@@ -92,8 +94,8 @@ export default function Navbar() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && mobileMenuOpen) {
+        closedByEscapeRef.current = true;
         setMobileMenuOpen(false);
-        requestAnimationFrame(() => menuButtonRef.current?.focus());
       }
     };
     const handleResize = () => {
@@ -105,6 +107,15 @@ export default function Navbar() {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", handleResize);
     };
+  }, [mobileMenuOpen]);
+
+  // Restore focus to the mobile menu trigger after Escape closes and inert/aria state commits
+  useEffect(() => {
+    if (wasMobileMenuOpenRef.current && !mobileMenuOpen && closedByEscapeRef.current) {
+      closedByEscapeRef.current = false;
+      menuButtonRef.current?.focus();
+    }
+    wasMobileMenuOpenRef.current = mobileMenuOpen;
   }, [mobileMenuOpen]);
 
   // Prevent background scroll when mobile menu is open

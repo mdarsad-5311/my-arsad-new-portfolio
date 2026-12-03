@@ -41,6 +41,7 @@ export default function ContactSection() {
   const [isCopied, setIsCopied] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const formInitTsRef = useRef<number>(0);
+  const submittingRef = useRef(false);
 
   useEffect(() => {
     formInitTsRef.current = Date.now();
@@ -103,7 +104,7 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (submittingRef.current || isSubmitting) return;
     setErrorMessage("");
 
     if (!validate()) return;
@@ -118,6 +119,7 @@ export default function ContactSection() {
       return;
     }
 
+    submittingRef.current = true;
     setIsSubmitting(true);
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -202,6 +204,7 @@ export default function ContactSection() {
       }
     } finally {
       clearTimeout(timeoutId);
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -439,12 +442,13 @@ export default function ContactSection() {
                   <button
                     type="button"
                     onClick={() => {
+                      submittingRef.current = false;
                       setIsSuccess(false);
                       setErrorMessage("");
                       setHoneypot("");
                       formInitTsRef.current = Date.now();
                     }}
-                    className="mt-2 text-xs font-mono text-[#94A3B8] hover:text-white underline underline-offset-4 transition-colors"
+                    className="mt-2 text-xs font-mono text-[#94A3B8] hover:text-white underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded"
                   >
                     {t.contact.editOrSubmitAnother}
                   </button>
@@ -627,7 +631,7 @@ export default function ContactSection() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex items-center justify-center gap-2.5 w-full py-4 rounded-xl bg-[#0067FE] text-white font-mono text-xs uppercase tracking-wider font-bold hover:bg-[#0056EE] transition-all duration-300 shadow-[0_4px_20px_rgba(0,103,254,0.4)] disabled:opacity-50 disabled:cursor-not-allowed group"
+                    className="inline-flex items-center justify-center gap-2.5 w-full py-4 rounded-xl bg-[#0067FE] text-white font-mono text-xs uppercase tracking-wider font-bold hover:bg-[#0056EE] transition-all duration-300 shadow-[0_4px_20px_rgba(0,103,254,0.4)] disabled:opacity-50 disabled:cursor-not-allowed group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
                   >
                     {isSubmitting ? (
                       <>

@@ -12,6 +12,8 @@ interface PageProps {
   }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return [
     ...PROJECTS.map((p) => ({ slug: p.slug })),

@@ -10,25 +10,25 @@ import {
   WorkflowStepItem,
 } from "@/types/portfolio";
 
-/**
- * =====================================================================
- * SITE CONFIGURATION (CENTRALIZED DOMAIN & SEO SETTINGS)
- * =====================================================================
- * Easily configurable via NEXT_PUBLIC_SITE_URL environment variable.
- */
+function resolveSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  return "https://my-arsad-new-portfolio.vercel.app";
+}
+
+// Site URL and default SEO metadata
 export const SITE_CONFIG = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://arsad.dev",
+  siteUrl: resolveSiteUrl(),
   title: "MD ARSAD — Full-Stack Engineer | Scalable Web Systems & SaaS",
   description:
     "Portfolio of MD ARSAD, Full-Stack Engineer building scalable websites, SaaS platforms, dashboards, and custom digital systems for modern businesses using React, Next.js, TypeScript, Python, and Django.",
 };
 
-/**
- * =====================================================================
- * DEVELOPER INFORMATION
- * =====================================================================
- * Authentic details from repository configuration.
- */
+// Developer profile and contact channels
 export const DEVELOPER_INFO = {
   name: "MD ARSAD",
   title: "Full-Stack Engineer",
@@ -75,7 +75,7 @@ export const DEVELOPER_INFO = {
 
   coreCompetencies: [
     "Frontend Engineering (React, Next.js, TypeScript)",
-    "Mobile App Engineering (React Native, Expo)",
+    "Mobile App Engineering (React Native CLI, Expo)",
     "Backend Architecture (Python, Django REST Framework)",
     "RESTful API Design & Integration",
     "Database Modeling & Integration (PostgreSQL)",
@@ -108,13 +108,7 @@ export const TRUST_TECHNOLOGIES = [
   { name: "Docker", category: "DevOps" },
 ];
 
-/**
- * =====================================================================
- * SELECTED WORK / CASE STUDIES
- * =====================================================================
- * All projects are marked transparently as portfolio & architectural
- * demonstrations. No fabricated metrics, clients, or revenue claims.
- */
+// Selected case studies and project demonstrations
 export const PROJECTS: ProjectItem[] = [
   {
     id: "al-umaima-ecommerce",
@@ -720,14 +714,124 @@ export const PROJECTS: ProjectItem[] = [
       "Versioned OpenAPI 3.0 / Swagger documentation (drf-spectacular) for all /api/v1/ endpoints.",
     ],
   },
+  {
+    id: "freshveg-delivery-app",
+    slug: "freshveg-delivery-app",
+    number: "08",
+    title: "FreshVeg — Farm-Fresh Vegetable Delivery App",
+    shortDescription:
+      "Native mobile vegetable and grocery delivery app built with React Native CLI and Django REST APIs. Features multi-stack navigation, Context API state management, AsyncStorage token persistence, Razorpay checkout, and Reanimated transitions.",
+    category: "Mobile Application (iOS & Android)",
+    year: "2026",
+    technologies: [
+      "React Native",
+      "React Native CLI",
+      "JavaScript",
+      "React Navigation",
+      "Context API",
+      "Axios",
+      "AsyncStorage",
+      "Razorpay",
+      "Reanimated",
+      "Django REST Framework",
+      "REST API",
+    ],
+    image: "/projects/freshveg-mobile-app.png",
+    role: "Mobile Architecture & Frontend Engineering",
+    projectType: "Mobile Production System",
+    platform: "mobile",
+    githubUrl: "https://github.com/mdarsad-5311/VegDeliveryApp.git",
+    featured: true,
+    screenshots: [
+      {
+        title: "Farm-Direct Home & Quick Discovery",
+        image: "/projects/freshveg-home.jpg",
+        description:
+          "Location-aware delivery header ('Deliver to HOME'), instant search bar, Farm Direct 30% OFF promo banner (FRESHFARM), circular category shortcuts (Daily, Leafy, Root, Seasonal), and popular produce cards.",
+      },
+      {
+        title: "Category Directory & Price Sorting",
+        image: "/projects/freshveg-categories.jpg",
+        description:
+          "Filterable category directory with quick chip selectors, popularity and price-sorting pills, and item count badges across Daily Essentials, Leafy, Root, and Seasonal vegetables.",
+      },
+      {
+        title: "Customer Account, Orders & Subscriptions",
+        image: "/projects/freshveg-profile.jpg",
+        description:
+          "Complete account management hub featuring profile editing, active/past order tracking, saved addresses, Razorpay payment methods, weekly Subscription Farm Box, and device preferences.",
+      },
+    ],
+    overview:
+      "FreshVeg (VegDeliveryApp) is a bare React Native CLI mobile commerce application designed for farm-fresh vegetable and produce delivery. Built on React Native 0.88 and React Navigation v7, it orchestrates 20+ native screens spanning onboarding, OTP/password authentication, searchable category discovery, cart & toast notifications, saved addresses, live order tracking, and Razorpay checkout wired to a production Django REST backend.",
+    problem:
+      "Bare React Native CLI commerce apps require seamless coordination across deep stack and bottom-tab navigators, safe-area inset handling across Android gesture and 3-button bars, reliable Axios request retries with persisted AsyncStorage auth tokens, and fault-tolerant recovery during checkout.",
+    solution:
+      "Architected a unified AppContext provider wrapped inside a global ErrorBoundary and SafeAreaProvider. Configured an Axios client with request/response interceptors to attach AsyncStorage auth tokens automatically and clear expired sessions on 401 responses, paired with dynamic Android/iOS bottom tab insets and global AddToCartToast navigation hooks.",
+    highlights: [
+      { label: "Framework", value: "React Native CLI 0.88" },
+      { label: "Navigation", value: "React Navigation v7" },
+      { label: "State Layer", value: "Context API + AsyncStorage" },
+      { label: "Payments", value: "Razorpay + Django REST API" },
+    ],
+    features: [
+      {
+        title: "Multi-Flow Native & Tab Navigation",
+        description:
+          "Combines native-stack flows (Splash, Onboarding, OTP Auth, Product Details, Checkout, Order Tracking) with a custom 5-tab bottom navigator featuring live Cart and Favorites count badges.",
+      },
+      {
+        title: "Persistent Auth & Axios Interceptors",
+        description:
+          "Stores authentication tokens in AsyncStorage, injects authorization headers via Axios request interceptors, and handles global 401 session expiration cleanly.",
+      },
+      {
+        title: "Smart Filtering, Sorting & Global Toast",
+        description:
+          "Interactive category filters and price sorting alongside a global AddToCartToast banner wired via navigationRef for one-tap cart access from any screen.",
+      },
+      {
+        title: "Razorpay Payments, Addresses & Subscriptions",
+        description:
+          "Full address book CRUD, Razorpay gateway integration, weekly Subscription Farm Box management, and step-by-step order confirmation and tracking.",
+      },
+    ],
+    process: [
+      {
+        phase: "Phase 01",
+        title: "React Native CLI & Navigation Setup",
+        description:
+          "Initialized bare React Native CLI architecture with Native Stack, Bottom Tabs, Gesture Handler, and dynamic SafeArea insets across Android and iOS.",
+      },
+      {
+        phase: "Phase 02",
+        title: "Context API Store & AsyncStorage Sync",
+        description:
+          "Built AppContext and useAppContext hook managing authentication state, cart mutations, wishlist synchronization, toast alerts, and persistent local storage.",
+      },
+      {
+        phase: "Phase 03",
+        title: "API Client, Error Boundary & Animations",
+        description:
+          "Configured production Axios client targeting Django REST endpoints with 401 token cleanup, global ErrorBoundary protection, and Reanimated 4 UI transitions.",
+      },
+      {
+        phase: "Phase 04",
+        title: "Checkout, Razorpay & Release Bundling",
+        description:
+          "Integrated Razorpay native checkout, address validation, order history views, and Android release bundle scripts via Gradle.",
+      },
+    ],
+    deliverables: [
+      "Production React Native CLI 0.88 mobile application with 20+ native screens for Android and iOS.",
+      "Centralized AppContext state architecture with AsyncStorage persistence and Axios interceptor layer.",
+      "Razorpay checkout workflow, OTP password recovery flow, and multi-address management screens.",
+      "Dynamic safe-area tab bar, Reanimated transitions, and Android Gradle release build pipeline.",
+    ],
+  },
 ];
 
-/**
- * =====================================================================
- * SERVICES (WHAT I DO & CLIENT SOLUTIONS)
- * =====================================================================
- * Redesigned around actual client needs and business outcomes.
- */
+// Service offerings
 export const SERVICES: ServiceItem[] = [
   {
     number: "01",
@@ -821,12 +925,7 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-/**
- * =====================================================================
- * WHY WORK WITH ME (CLIENT ADVANTAGES)
- * =====================================================================
- * Concise, truthful advantages rooted in actual full-stack capability.
- */
+// Client collaboration advantages
 export const WHY_WORK_WITH_ME: WhyWorkItem[] = [
   {
     number: "01",
@@ -870,12 +969,7 @@ export const WHY_WORK_WITH_ME: WhyWorkItem[] = [
   },
 ];
 
-/**
- * =====================================================================
- * HOW I WORK (STRUCTURED 6-PHASE WORKFLOW)
- * =====================================================================
- * Visual, disciplined delivery roadmap from requirement to deployment.
- */
+// 6-phase engineering workflow steps
 export const WORKFLOW_STEPS: WorkflowStepItem[] = [
   {
     step: "01",
@@ -927,12 +1021,7 @@ export const WORKFLOW_STEPS: WorkflowStepItem[] = [
   },
 ];
 
-/**
- * =====================================================================
- * EXPERIENCE & DEVELOPMENT
- * =====================================================================
- * Structured by technical domains and practical development focus.
- */
+// Technical focus areas and experience tracks
 export const EXPERIENCES: ExperienceItem[] = [
   {
     period: "ACTIVE FOCUS",
@@ -978,12 +1067,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
 ];
 
-/**
- * =====================================================================
- * STACK & TOOLS
- * =====================================================================
- * Neutral technical roles without unverified duration claims.
- */
+// Core technologies and stack roles
 export const TECHNOLOGIES: TechnologyItem[] = [
   {
     name: "React",
@@ -1099,12 +1183,7 @@ export const TECHNOLOGIES: TechnologyItem[] = [
   },
 ];
 
-/**
- * =====================================================================
- * GITHUB / OPEN SOURCE PROJECTS
- * =====================================================================
- * Clean repository references with no invented stars, forks, or dates.
- */
+// Open source repositories
 export const REPOSITORIES: RepositoryItem[] = [
   {
     name: "next-django-starter-kit",
@@ -1140,13 +1219,7 @@ export const REPOSITORIES: RepositoryItem[] = [
   },
 ];
 
-/**
- * =====================================================================
- * WHAT I VALUE / COLLABORATION PRINCIPLES
- * =====================================================================
- * Replaces fabricated testimonials with authentic engineering values.
- * NOTE: Replace these with real client testimonials whenever they become available.
- */
+// Core engineering principles (replace with client testimonials when available)
 export const COLLABORATION_PRINCIPLES: CollaborationPrincipleItem[] = [
   {
     id: "1",
@@ -1171,11 +1244,7 @@ export const COLLABORATION_PRINCIPLES: CollaborationPrincipleItem[] = [
   },
 ];
 
-/**
- * =====================================================================
- * FREQUENTLY ASKED QUESTIONS
- * =====================================================================
- */
+// Frequently asked questions
 export const FAQS: FaqItem[] = [
   {
     number: "01",

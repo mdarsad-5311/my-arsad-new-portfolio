@@ -63,7 +63,7 @@ export default function Logo({
         width={actualWidth * 2}
         height={actualHeight * 2}
         className="logo-light-img w-full h-full object-contain relative z-10"
-        priority={priority}
+        priority={false}
       />
     </div>
   );

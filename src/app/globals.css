@@ -47,10 +47,6 @@ html.dark {
   color-scheme: dark;
 }
 
-html.light {
-  color-scheme: light;
-}
-
 body {
   background-color: var(--background);
   color: var(--foreground);
@@ -184,9 +180,7 @@ body {
   }
 }
 
-/* ==========================================================================
-   NEON CYAN BACKLIGHT SYSTEM (Attachment-inspired)
-   ========================================================================== */
+/* Ambient neon cyan backlight layers */
 
 /* Fixed Ambient Backlight Grid & Glow Layer across entire viewport */
 .backlight-ambient-container {
@@ -293,16 +287,9 @@ body {
   z-index: 0;
 }
 
-/* ==========================================================================
-   DARK MODE ARCHITECTURAL BLUEPRINT CANVAS (From Home to Footer)
-   - Continuous 48px Fine Hairline Cyan Grid Matrix
-   - Co-aligned 24px Dotted Coordinate System
-   - Deep Midnight Canvas (#00081C) with Cyan Edge Radiance
-   - Seamlessly flowing across Navbar, Hero, all Sections, and Footer
-   - Scoped to dark mode (:not(html.light))
-   ========================================================================== */
+/* DARK MODE ARCHITECTURAL BLUEPRINT CANVAS (From Home to Footer) */
 
-:not(html.light) html {
+html:not(.light) {
   background-color: #00081C !important;
 }
 
@@ -339,17 +326,7 @@ body {
 }
 
 
-/* ==========================================================================
-/* ==========================================================================
-   FUTURISTIC FROSTED GLASS LIGHT MODE SYSTEM — ATTACHMENT BLUEPRINT
-   - Frosted Glass Navbar with Capsule-Framed Logo & Cyan Edge Glow
-   - Animated Living Aurora Mesh Background (Drifting Cyan & Blue Orbs)
-   - Multi-Layered Frosted Glass Project Cards with Specular Highlight & Hover Shimmer
-   - Frosted Glass Skills & Tech Stack Tiles
-   - Midnight Navy Contact Section with Cyber Showroom Floor Glow
-   - Translucent Glass Cyber Footer with Glowing Dividers & Social Icons
-   - Scoped to light mode (html.light)
-   ========================================================================== */
+/* Light mode frosted glass theme overrides */
 
 html.light {
   --background: #F8FAFC;
@@ -370,10 +347,7 @@ html.light body {
   color: #475569 !important;
 }
 
-/* ==========================================================================
-   HIGH-TECH FUTURISTIC HINDI (DEVANAGARI) TYPOGRAPHY SYSTEM
-   Using Poppins (Wide Geometric Display Sans matching Bricolage Grotesque) & Rajdhani
-   ========================================================================== */
+/* HIGH-TECH FUTURISTIC HINDI (DEVANAGARI) TYPOGRAPHY SYSTEM */
 html[lang="hi"] {
   --font-display: var(--font-poppins), var(--font-rajdhani), sans-serif;
   --font-body: var(--font-rajdhani), var(--font-dm), sans-serif;
@@ -453,7 +427,7 @@ html[lang="hi"] #home h1 span .text-\[\#38BDF8\] {
   display: inline-block !important;
 }
 
-/* Dark Mode Hindi Headline (Matches the pure white + cyan dot in the user's attachment) */
+/* Dark Mode Hindi Hero Headline */
 html.dark[lang="hi"] #home h1 span.hero-animate-fade-2,
 html.dark[lang="hi"] #home h1 span.hero-animate-fade-3 {
   font-family: var(--font-poppins), sans-serif !important;
@@ -524,7 +498,7 @@ html[lang="hi"] [aria-label="Work Gallery"] span[class*="tracking-"] {
   letter-spacing: 0.04em !important;
 }
 
-/* Hindi Hero CTA Buttons — Exactly Matching Attachment 2 Width, Height & Font Stature */
+/* Hindi Hero CTA Button Sizing */
 html[lang="hi"] #home a[class*="bg-[#0067FE]"] {
   font-family: var(--font-rajdhani), var(--font-mono), sans-serif !important;
   font-size: 14.5px !important;
@@ -562,10 +536,7 @@ html[lang="hi"] #home a[class*="border-white"] {
   }
 }
 
-/* ==========================================================================
-   1. LIVING CYBER ATMOSPHERE: ANIMATED BACKGROUND (Attachment Matching)
-   Floating Cyan-Blue Orbs & Slow Ambient Aurora Motion
-   ========================================================================== */
+/* Light mode ambient aurora background motion */
 @keyframes lightAuroraDrift1 {
   0% {
     transform: translate3d(-50%, 0, 0) scale(1);
@@ -667,14 +638,7 @@ html.light .backlight-ambient-bottom {
   filter: blur(45px) !important;
 }
 
-/* ==========================================================================
-   2. FROSTED GLASS LIGHT MODE NAVBAR (Luminous Clean White & Cyan Ambient Glow)
-   - Luminous Frosted White Base with Subtle Sky Tint in Light Mode Only
-   - High-contrast Crisp Typography (#334155 to #0066FF)
-   - Luminous Soft Ambient Blue/Cyan Logo Glow (no dark blotch on light header)
-   - High-contrast Frosted Glass Control Pills (Language, Theme & Location)
-   - Scoped to light mode (html.light)
-   ========================================================================== */
+/* 2. FROSTED GLASS LIGHT MODE NAVBAR (Luminous Clean White & Cyan Ambient Glow) */
 html.light header nav {
   background: linear-gradient(
     135deg,
@@ -715,11 +679,7 @@ html.light header.header-scrolled nav {
   border: 1px solid rgba(255, 255, 255, 0.95) !important;
 }
 
-/* ==========================================================================
-   LOGO THEME SWITCHING (Dark Mode vs Light Mode)
-   - Dark Mode: original logo1.png with ambient blur glow (100% UNTOUCHED)
-   - Light Mode: crystal-clear transparent logo-light.png with zero dark patch
-   ========================================================================== */
+/* LOGO THEME SWITCHING (Dark Mode vs Light Mode) */
 .logo-dark-img,
 .logo-dark-glow {
   display: block !important;
@@ -910,9 +870,7 @@ html.light #mobile-navigation div[class*="rounded-xl"] {
   color: #101828 !important;
 }
 
-/* ==========================================================================
-   3. DELIBERATE ALTERNATING SECTION SURFACES
-   ========================================================================== */
+/* 3. DELIBERATE ALTERNATING SECTION SURFACES */
 
 /* Unified Arctic Ice-Cyan Architectural Blueprint Canvas across all sections */
 html.light #home,
@@ -1011,9 +969,7 @@ html.light footer>div[class*="blur-[150px]"] {
   opacity: 0.85 !important;
 }
 
-/* ==========================================================================
-   4. HERO SECTION (Luminous Arctic Ice Cyber Atmosphere)
-   ========================================================================== */
+/* 4. HERO SECTION (Luminous Arctic Ice Cyber Atmosphere) */
 
 /* Enhanced Living Floating Orbs inside Hero */
 html.light #home>div[class*="blur-[160px]"] {
@@ -1193,9 +1149,7 @@ html.light #home a[aria-label="Scroll to explore work section"] div[class*="bord
   box-shadow: 0 2px 8px rgba(0, 102, 255, 0.08) !important;
 }
 
-/* ==========================================================================
-   4.5 TRUST STRIP & TECHNOLOGY MARQUEE (Light Mode High-Contrast System)
-   ========================================================================== */
+/* 4.5 TRUST STRIP & TECHNOLOGY MARQUEE (Light Mode High-Contrast System) */
 html.light [aria-label="Credibility and Core Stack"] {
   background-color: #EDF3FA !important;
   border-color: #D8E3F0 !important;
@@ -1271,20 +1225,7 @@ html.light [aria-label="Credibility and Core Stack"] div[class*="from-\[\#00091E
   background: linear-gradient(to left, #EDF3FA 15%, rgba(237, 243, 250, 0) 100%) !important;
 }
 
-/* ==========================================================================
-   5. MULTI-LAYERED FROSTED GLASS PROJECT CARDS (Attachment Blueprint)
-   - Multi-Layered Glass Design
-   - Specular Shine & Depth (inset highlight)
-   - Glowing Border on Hover
-   - Circular Cyan CTA Arrow
-   ========================================================================== */
-
-/* ==========================================================================
-   5. UNIVERSAL MULTI-LAYERED FROSTED GLASS CARDS (ALL PAGES & SECTIONS)
-   - Luminous, crystalline frosted glass surfaces across Home, Work & Services
-   - High backdrop blur (20px) with rich specular shine & double inset highlights
-   - Glowing cyber cyan rim on hover
-   ========================================================================== */
+/* Light mode frosted glass cards across pages and sections */
 
 /* Main Card Surfaces across all pages & sections */
 html.light #work [class*="bg-[#0D1D3A]"],
@@ -1396,7 +1337,7 @@ html.light #work a[href^="/work/"]>div[class*="aspect-"]:hover {
   box-shadow: 0 20px 50px rgba(0, 102, 255, 0.16), 0 0 24px rgba(0, 191, 255, 0.22) !important;
 }
 
-/* Circular Cyan Action Arrow Button (Matching Attachment) */
+/* Light mode floating case study action pill */
 html.light #work div[class*="bottom-5"][class*="bg-[#00081C]"],
 html.light #work div[class*="bottom-6"][class*="bg-[#00081C]"] {
   background-color: rgba(255, 255, 255, 0.95) !important;
@@ -1421,16 +1362,9 @@ html.light #work div[class*="p-5"] p {
   color: #475569 !important;
 }
 
-/* ==========================================================================
-   SELECTED WORK TYPOGRAPHY & HIGH CONTRAST (Light Mode Blueprint)
-   ========================================================================== */
+/* SELECTED WORK TYPOGRAPHY & HIGH CONTRAST */
 
-/* ==========================================================================
-   HIGH-CONTRAST SECTION HEADINGS & TITLES (LIGHT MODE)
-   Fixes invisible white text on light backgrounds in #why-me, #workflow,
-   #about, #experience, #stack, #github, #faq, and Testimonials.
-   Dark mode is 100% untouched.
-   ========================================================================== */
+/* HIGH-CONTRAST SECTION HEADINGS & TITLES (LIGHT MODE) */
 html.light #work h2,
 html.light [aria-label="Work Gallery"] h2,
 html.light #why-me h2,
@@ -1884,9 +1818,7 @@ html.light [aria-label="Work Gallery"] div.border-b {
   border-bottom-color: #D8E3F0 !important;
 }
 
-/* ==========================================================================
-   6. SKILLS & TECH STACK (Frosted Glass Tiles Blueprint)
-   ========================================================================== */
+/* 6. SKILLS & TECH STACK */
 html.light #stack div[class*="rounded-xl"][class*="border"] {
   background-color: rgba(255, 255, 255, 0.9) !important;
   backdrop-filter: blur(16px) !important;
@@ -1904,15 +1836,7 @@ html.light #stack div[class*="rounded-xl"][class*="border"]:hover {
   transform: translateY(-2px) !important;
 }
 
-/* ==========================================================================
-   7. CLEAN & LUMINOUS LIGHT MODE CONTACT SECTION
-   - Luminous light gradient background (#EDF3FA -> #F8FAFC -> #F1F5F9)
-   - Frosted glass containers with crisp light surfaces & subtle cyan rim
-   - High-contrast crisp typography (#00081C, #1E293B, #334155, #64748B)
-   - Clean light input fields with crisp borders & electric blue focus ring
-   - Styled LocationCard with high-contrast telemetry & dark holographic radar
-   - Scoped to light mode (html.light)
-   ========================================================================== */
+/* 7. CLEAN & LUMINOUS LIGHT MODE CONTACT SECTION */
 html.light #contact {
   color: #475569 !important;
   border-bottom: 1px solid rgba(0, 102, 255, 0.12) !important;
@@ -2157,14 +2081,7 @@ html.light #contact div.animate-fadeIn button[class*="bg-[#07152F]"]:hover {
   color: #0066FF !important;
 }
 
-/* ==========================================================================
-   8. CLEAN & LUMINOUS LIGHT MODE FOOTER
-   - Soft elegant light background (#F8FAFC / #F1F5F9) matching the light system
-   - High-contrast crisp typography (#00081C, #1E293B, #475569)
-   - Luminous subtle blue/cyan accents (#0066FF, #00BFFF)
-   - Clean frosted cards with soft borders (#D8E3F0)
-   - Scoped to light mode (html.light)
-   ========================================================================== */
+/* 8. CLEAN & LUMINOUS LIGHT MODE FOOTER */
 html.light footer {
   color: #475569 !important;
   border-top: 1px solid rgba(0, 102, 255, 0.14) !important;
@@ -2420,9 +2337,7 @@ html.light footer button[aria-label="Back to top of page"] svg {
   color: #0066FF !important;
 }
 
-/* ==========================================================================
-   9. STANDALONE WORK PAGES & SCROLLBAR
-   ========================================================================== */
+/* 9. STANDALONE WORK PAGES & SCROLLBAR */
 html.light main:not(:has(#home)),
 html.light main.work-page-main,
 html.light main.project-detail-main,
@@ -2493,9 +2408,7 @@ html.light main.work-page-main button[aria-pressed="true"] span {
   color: #FFFFFF !important;
 }
 
-/* ==========================================================================
-   10. SERVICES SECTION (Light Mode Frosted Glass & Cyber Dark Mode System)
-   ========================================================================== */
+/* 10. SERVICES SECTION (Light Mode Frosted Glass & Cyber Dark Mode System) */
 
 /* Dark Mode remains pure midnight cyber: */
 html:not(.light) #services,
@@ -2575,9 +2488,7 @@ html.light .services-section-wrapper div[class*="border-t"] span.bg-\[\#38BDF8\]
   box-shadow: 0 0 8px rgba(0, 102, 255, 0.7) !important;
 }
 
-/* ==========================================================================
-   SERVICES SELECTABLE CARDS / ACCORDION PANELS (LIGHT MODE)
-   ========================================================================== */
+/* SERVICES SELECTABLE CARDS / ACCORDION PANELS (LIGHT MODE) */
 
 /* Inactive Card Surface */
 html.light #services [class*="rounded-xl"][class*="border"],
@@ -2727,9 +2638,7 @@ html.light .services-section-wrapper div[role="region"] a[href*="contact"]:hover
   color: #0056EE !important;
 }
 
-/* ==========================================================================
-   10.1 DEDICATED SERVICES PAGE (Pale-Blue Canvas with White Glass Cards in Light Mode)
-   ========================================================================== */
+/* 10.1 DEDICATED SERVICES PAGE (Pale-Blue Canvas with White Glass Cards in Light Mode) */
 html.light main.services-page-main {
   background-color: #EDF3FA !important;
   color: #0F172A !important;

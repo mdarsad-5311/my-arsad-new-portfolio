@@ -76,9 +76,7 @@ export default function SelectedWork() {
                 className="group relative border-b border-[#1E3A5F]/40 pb-20 sm:pb-32 last:border-b-0 last:pb-0"
               >
                 {isMonumental ? (
-                  /* =========================================================================
-                     COMPOSITION A: MONUMENTAL FULL-WIDTH EDITORIAL SHOWCASE (Projects 01 & 04)
-                     ========================================================================= */
+                  /* Monumental full-width showcase card */
                   <div className="flex flex-col gap-8 sm:gap-10">
                     {/* Top Metadata Row: PROJECT NUMBER + CATEGORY + YEAR */}
                     <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-[#94A3B8]">
@@ -225,9 +223,7 @@ export default function SelectedWork() {
                     </div>
                   </div>
                 ) : (
-                  /* =========================================================================
-                     COMPOSITION B: ASYMMETRICAL 2-COLUMN OFFSET CARD (Projects 02, 03, 05, 06)
-                     ========================================================================= */
+                  /* Split 2-column showcase card */
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
                     {/* Visual Preview Side (Alternates based on isReversed) */}
                     <div

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePortfolio } from "@/context/PortfolioContext";
 
 export default function WhyWorkWithMe() {
-  const { whyWorkWithMe, t } = usePortfolio();
+  const { whyWorkWithMe, t, language } = usePortfolio();
 
   const iconMap: Record<string, React.ElementType> = {
     "01": Layers,
@@ -68,15 +68,21 @@ export default function WhyWorkWithMe() {
             <div className="p-5 rounded-xl bg-[#0D1D3A]/60 border border-[#1E3A5F]/70 flex flex-col gap-3 font-mono text-xs text-[#CBD5E1]">
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                <span>Single-point technical accountability</span>
+                <span>
+                  {language === "hi" ? "फ्रंटएंड से बैकएंड तक पूरी ज़िम्मेदारी" : "Single-point technical accountability"}
+                </span>
               </div>
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                <span>Direct engineer communication (no middlemen)</span>
+                <span>
+                  {language === "hi" ? "सीधे इंजीनियर से संवाद (कोई बिचौलिया नहीं)" : "Direct engineer communication (no middlemen)"}
+                </span>
               </div>
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                <span>Production-grade code &amp; clean documentation</span>
+                <span>
+                  {language === "hi" ? "प्रोडक्शन-रेडी कोड और स्पष्ट डॉक्यूमेंटेशन" : "Production-grade code & clean documentation"}
+                </span>
               </div>
             </div>
 

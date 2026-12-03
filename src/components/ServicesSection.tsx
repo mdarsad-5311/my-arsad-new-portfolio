@@ -44,9 +44,7 @@ export default function ServicesSection({ hideHeader = false }: ServicesSectionP
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* =========================================================================
-            SECTION HEADER
-            ========================================================================= */}
+        {/* Section Header */}
         {!hideHeader && (
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-14 sm:pb-20 border-b border-[#1E3A5F]/60">
             <div>
@@ -76,9 +74,7 @@ export default function ServicesSection({ hideHeader = false }: ServicesSectionP
           </div>
         )}
 
-        {/* =========================================================================
-            SERVICES SELECTABLE SYSTEM PANELS (MATCHING ATTACHMENT VERBATIM - DARK MODE ONLY)
-            ========================================================================= */}
+        {/* Selectable Service Accordion Panels */}
         <div className="mt-10 sm:mt-12 flex flex-col gap-3.5">
           {services.map((service, index) => {
             const isOpen = activeService === index;

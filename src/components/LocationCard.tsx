@@ -12,7 +12,7 @@ function getVisitorDisplayLabel(loc: VisitorLocation): string {
 }
 
 export default function LocationCard() {
-  const { t, visitorLocation } = usePortfolio();
+  const { t, language, visitorLocation } = usePortfolio();
   const [istTime, setIstTime] = useState<string>("");
   const [visitorTime, setVisitorTime] = useState<string>("");
   const [visitorTz, setVisitorTz] = useState<string>("");
@@ -248,7 +248,11 @@ export default function LocationCard() {
                 }`}
               />
               <span className="truncate">
-                {getVisitorDisplayLabel(visitorLocation)}
+                {visitorLocation.loading
+                  ? language === "hi"
+                    ? "लोकेशन खोजी जा रही है..."
+                    : "Detecting location..."
+                  : getVisitorDisplayLabel(visitorLocation)}
               </span>
               {!visitorLocation.loading && visitorLocation.flagEmoji && (
                 <span>{visitorLocation.flagEmoji}</span>
@@ -256,11 +260,19 @@ export default function LocationCard() {
             </span>
             <span className="text-[9px] text-[#38BDF8] font-mono shrink-0 uppercase">
               {visitorLocation.loading
-                ? "Locating"
+                ? language === "hi"
+                  ? "खोज रहा है"
+                  : "Locating"
                 : visitorLocation.source === "gps"
-                ? "GPS Live"
+                ? language === "hi"
+                  ? "GPS लाइव"
+                  : "GPS Live"
                 : visitorLocation.source === "ip"
-                ? "Auto-Caught"
+                ? language === "hi"
+                  ? "ऑटो-डिटेक्ट"
+                  : "Auto-Caught"
+                : language === "hi"
+                ? "टाइमज़ोन अनुमान"
                 : "Zone Guess"}
             </span>
           </div>
@@ -271,7 +283,9 @@ export default function LocationCard() {
       <div className="p-3.5 rounded-xl bg-[#07152F] border border-[#1E3A5F] flex flex-col gap-2.5 font-mono text-xs">
         <div className="flex items-center justify-between pb-2 border-b border-[#1E3A5F]/50">
           <span className="text-[#94A3B8] text-[11px] uppercase">{t.locationCard.baseStation}</span>
-          <span className="text-white font-semibold">Nashik, Maharashtra</span>
+          <span className="text-white font-semibold">
+            {language === "hi" ? "नासिक, महाराष्ट्र" : "Nashik, Maharashtra"}
+          </span>
         </div>
         <div className="flex items-center justify-between pb-2 border-b border-[#1E3A5F]/50">
           <span className="text-[#94A3B8] text-[11px] uppercase flex items-center gap-1">

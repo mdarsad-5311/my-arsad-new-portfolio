@@ -20,7 +20,7 @@ import { DEVELOPER_INFO } from "@/data/portfolioData";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 
 export default function ServicesPageClient() {
-  const { services, t } = usePortfolio();
+  const { services, t, language } = usePortfolio();
   const [activeService, setActiveService] = useState<number | null>(0);
 
   const toggleService = (index: number) => {
@@ -49,9 +49,7 @@ export default function ServicesPageClient() {
         aria-hidden="true"
       />
 
-      {/* =========================================================================
-          EDITORIAL PAGE HERO HEADER
-          ========================================================================= */}
+      {/* Hero Header */}
       <section className="relative z-10 border-b border-[#D8E3F0] dark:border-[#1E3A5F]/60 pb-14 sm:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb Navigation & Status Pill */}
@@ -86,7 +84,7 @@ export default function ServicesPageClient() {
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-slate-900 dark:text-white leading-[1.05]">
                 {t.services?.title || "SERVICES"}{" "}
                 <span className="text-[#0067FE] dark:text-[#38BDF8]">
-                  & SOLUTIONS
+                  {language === "hi" ? "और समाधान" : "& SOLUTIONS"}
                 </span>
               </h1>
 
@@ -132,9 +130,7 @@ export default function ServicesPageClient() {
         </div>
       </section>
 
-      {/* =========================================================================
-          FOUR ARCHITECTURAL ENGINEERING STANDARDS STRIP
-          ========================================================================= */}
+      {/* Engineering Standards Strip */}
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 font-mono text-xs">
           <div className="p-4 rounded-xl bg-white dark:bg-[#0D1D3A] border border-slate-200 dark:border-[#1E3A5F] shadow-2xs">
@@ -179,9 +175,7 @@ export default function ServicesPageClient() {
         </div>
       </section>
 
-      {/* =========================================================================
-          DISTINCT SERVICES SYSTEM PANELS (Pale-Blue Canvas with White Glass Cards)
-          ========================================================================= */}
+      {/* Service Accordion Panels */}
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
         <div className="flex flex-col gap-4">
           {services.map((service, index) => {
@@ -317,14 +311,12 @@ export default function ServicesPageClient() {
         </div>
       </section>
 
-      {/* =========================================================================
-          BOTTOM CONVERSION SECTION
-          ========================================================================= */}
+      {/* Bottom CTA Section */}
       <section className="relative z-10 border-t border-[#D8E3F0] dark:border-[#1E3A5F] py-20 bg-slate-100/70 dark:bg-[#0D1D3A]/60">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-[#07152F] border border-blue-200 dark:border-[#1E3A5F] font-mono text-[11px] uppercase tracking-widest text-[#0067FE] dark:text-[#38BDF8] font-bold mb-4">
             <Sparkles className="w-3 h-3 text-[#0067FE] dark:text-[#38BDF8]" />
-            <span>START A PROJECT</span>
+            <span>{t.navbar.startProject}</span>
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-slate-900 dark:text-white">

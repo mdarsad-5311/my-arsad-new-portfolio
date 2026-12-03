@@ -1,6 +1,6 @@
 # MD ARSAD — Full-Stack Engineer Portfolio
 
-A modern, high-performance editorial portfolio and architectural case study platform engineered with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**. It features an interactive contact terminal with dual-provider transactional email delivery (Nodemailer SMTP & Resend API), anti-spam protection, rate limiting, and comprehensive project case studies.
+A modern, high-performance editorial portfolio and architectural case study platform engineered with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**. It features an interactive contact terminal powered by Formspree with anti-spam honeypot protection, client validation, and comprehensive project case studies.
 
 ---
 
@@ -14,7 +14,7 @@ A modern, high-performance editorial portfolio and architectural case study plat
 - [Environment Configuration](#environment-configuration)
 - [Available Scripts](#available-scripts)
 - [Pages & Routing Architecture](#pages--routing-architecture)
-- [Backend & Mail System](#backend--mail-system)
+- [Contact Form & Email Flow](#contact-form--email-flow)
 - [Security & Protection](#security--protection)
 - [SEO & Metadata](#seo--metadata)
 - [Deployment](#deployment)
@@ -35,7 +35,7 @@ This repository powers the personal engineering portfolio of **MD ARSAD**, Full-
 - **Architectural Case Studies**: Detailed breakdowns covering problem statements, decoupled architectures, technical highlights, and engineering processes.
 - **Dynamic Work Archive**: `/work` gallery with instant client-side category filtering (Full-Stack, EdTech, Healthcare, Corporate) and real-time search query matching.
 - **Interactive Contact Terminal**: Guided enquiry workflow with budget pills, project category selectors, validation feedback, and direct WhatsApp links.
-- **Dual Email Notification Engine**: Primary email dispatch through Resend API or SMTP (Gmail App Password, Brevo, SendGrid), with automated Ethereal Email test inbox previews in development.
+- **Formspree Enquiry Delivery**: Contact form submissions dispatch directly via Formspree (`ContactSection.tsx`) with client validation, honeypot spam filtering, and formatted email/clipboard brief fallback.
 - **Full SEO & Discoverability**: Search engine crawl rules via `robots.ts`, dynamic XML sitemap via `sitemap.ts`, OpenGraph previews, and canonical links.
 - **Legacy URL Redirection**: Built-in 308 permanent redirects mapping legacy routes (`/work/aura-ecommerce` &rarr; `/work/al-umaima-ecommerce`, etc.).
 
@@ -60,11 +60,10 @@ This repository powers the personal engineering portfolio of **MD ARSAD**, Full-
 | **Lucide React** | `^1.48.0` | Modern iconography |
 | **next/font** | Built-in | Zero-layout-shift Google Font loading |
 
-### Backend & Communications
-| Technology | Version | Purpose |
+### Contact & Communications
+| Service / API | Scope | Purpose |
 | :--- | :--- | :--- |
-| **Nodemailer** | `^10.0.13` | SMTP transport and email formatting |
-| **@types/nodemailer** | `^8.0.2` | Nodemailer TypeScript definitions |
+| **Formspree** | Client `POST` | Primary contact form email delivery |
 
 ### Code Quality
 | Technology | Version | Purpose |
@@ -81,7 +80,7 @@ my-arsad/
 ├── public/                       # Static public assets (images, icons, resume.pdf)
 ├── src/
 │   ├── app/
-│   │   ├── api/contact/route.ts  # Node.js POST contact endpoint & GET healthcheck
+│   │   ├── services/             # Engineering services page
 │   │   ├── work/
 │   │   │   ├── [slug]/page.tsx   # Dynamic case study page (SSG via generateStaticParams)
 │   │   │   └── page.tsx          # Case study gallery with live search & filters
@@ -92,9 +91,8 @@ my-arsad/
 │   │   └── sitemap.ts            # Dynamic sitemap.xml generation
 │   ├── components/               # Modular UI sections (Hero, Work, Contact, Navbar, etc.)
 │   ├── data/
+│   │   ├── hindiContent.ts       # Hindi localized case studies and UI copy
 │   │   └── portfolioData.ts      # Central data store (projects, bio, stack, FAQs)
-│   ├── lib/
-│   │   └── mailer.ts             # Multi-provider email engine (Resend, SMTP, Ethereal)
 │   └── types/
 │       └── portfolio.ts          # TypeScript interfaces for portfolio entities
 ├── .env.example                  # Environment configuration template
@@ -149,27 +147,13 @@ Configure `.env.local` in the project root:
 # =====================================================================
 # SITE CONFIGURATION
 # =====================================================================
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-CONTACT_RECEIVER_EMAIL=mdarsadkgn5311@gmail.com
+NEXT_PUBLIC_SITE_URL=https://my-arsad-new-portfolio.vercel.app
 
 # =====================================================================
-# EMAIL DISPATCH CONFIGURATION (Choose Option A or Option B)
+# CONTACT FORM (FORMSPREE - Optional Endpoint Override)
 # =====================================================================
-
-# --- OPTION A: GMAIL / CUSTOM SMTP ---
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=465
-SMTP_SECURE=true
-SMTP_USER=your_email@gmail.com
-SMTP_PASS=your_16_character_app_password
-SMTP_FROM="MD Arsad Portfolio" <your_email@gmail.com>
-
-# --- OPTION B: RESEND API ---
-# RESEND_API_KEY=re_123456789abcdef
-# EMAIL_FROM=MD Arsad Portfolio <onboarding@resend.dev>
+# NEXT_PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/your_form_id
 ```
-
-> **Development Mode Behavior**: If neither `RESEND_API_KEY` nor `SMTP_USER`/`SMTP_PASS` are set, `mailer.ts` automatically creates an ephemeral **Ethereal Email** test inbox and prints the preview link in your terminal.
 
 ---
 
@@ -192,7 +176,6 @@ SMTP_FROM="MD Arsad Portfolio" <your_email@gmail.com>
 | `/work` | Static (SSG) | Full case study gallery with client-side category filtering (All, Full-Stack, EdTech, Healthcare, Corporate) and real-time search. |
 | `/work/[slug]` | Dynamic (SSG via `generateStaticParams`) | Deep-dive case study page detailing problem statements, architectures, highlights, key features, workflows, and deliverables. |
 | `/services` | Static (SSG) | Architectural client solutions and engineering capabilities tailored for startups and businesses. |
-| `/api/contact` | Route Handler (Node.js) | `POST` endpoint for enquiry submissions; `GET` endpoint for health check. |
 | `/sitemap.xml` | Generated Route | Dynamic XML sitemap containing root, `/work`, `/services`, and all case study URLs. |
 | `/robots.txt` | Generated Route | Web crawler directives allowing all agents and linking to `/sitemap.xml`. |
 
@@ -207,41 +190,31 @@ Legacy URLs are automatically forwarded with 308 permanent status codes:
 
 ---
 
-## Backend & Mail System
+## Contact Form & Email Flow
 
-The enquiry workflow is managed through `POST /api/contact` and `src/lib/mailer.ts`:
+Project enquiries from [ContactSection.tsx](src/components/ContactSection.tsx) submit directly via HTTPS JSON `POST` (`Accept: application/json`) to **Formspree**.
 
-### Request Payload (`POST /api/contact`)
+### Request Payload
 ```json
 {
   "name": "Alex Mercer",
   "email": "alex@example.com",
   "phone": "+91 9999999999",
   "company": "Mercer Labs",
-  "projectType": "SaaS Platform",
-  "budget": "₹50,000 – ₹1,00,000",
-  "message": "Project brief and requirements...",
-  "_hp": "",
-  "_ts": 1740000000000
+  "projectType": "Business Website",
+  "budget": "Under ₹25,000",
+  "message": "Project brief and requirements..."
 }
 ```
-
-### Provider Resolution Flow
-1. **Resend API**: If `RESEND_API_KEY` is present, dispatches directly via HTTP POST to `https://api.resend.com/emails`.
-2. **SMTP Transport**: If `SMTP_USER` and `SMTP_PASS` are provided, dispatches using a pooled Nodemailer transporter.
-3. **Ethereal Email (Dev Fallback)**: In non-production environments with unconfigured credentials, creates a test inbox and logs the inspection URL.
 
 ---
 
 ## Security & Protection
 
-The `/api/contact` endpoint includes several layers of defense:
-
-- **In-Memory Rate Limiting**: Restricts requests to **5 submissions per 10-minute window per IP address** (returns `429 Too Many Requests`).
-- **Honeypot Trap (`_hp`)**: Hidden input field intended for automated bots; if populated, silently returns success without triggering emails.
-- **Submission Velocity Detection (`_ts`)**: Detects forms submitted in under 1.2 seconds to block automated headless scripts.
-- **Input Sanitization**: All user inputs are sanitized with HTML entity escaping (`&`, `<`, `>`, `"`, `'`) before being inserted into HTML emails.
-- **Payload Validation**: Strict server-side checks for field lengths (names 2–100 chars, valid email format, message 15–5000 chars).
+- **Client Validation**: Verifies required fields (`name`, valid `email` format, minimum 15-character `message`) prior to submission.
+- **Honeypot Trap (`_hp`)**: Hidden input field (`tabIndex={-1}`, `autoComplete="off"`); if populated, blocks submission before dispatching to Formspree.
+- **Submission Timing Guard**: Rejects automated sub-800ms instant submissions cleanly on the client.
+- **In-Flight Request Timeout & Lock**: Disables duplicate clicks while submitting and enforces a 15-second `AbortController` timeout.
 
 ---
 
@@ -259,7 +232,7 @@ The `/api/contact` endpoint includes several layers of defense:
 ### Vercel (Recommended)
 1. Push your repository to GitHub.
 2. Import the project in the [Vercel Dashboard](https://vercel.com/new).
-3. Add the environment variables from your `.env.local` file (`NEXT_PUBLIC_SITE_URL`, `CONTACT_RECEIVER_EMAIL`, and your SMTP or Resend credentials).
+3. Add any optional environment overrides (such as `NEXT_PUBLIC_SITE_URL` or `NEXT_PUBLIC_FORMSPREE_ENDPOINT`) in Vercel Project Settings if needed.
 4. Click **Deploy**. Vercel will build and serve the application via its Edge/Serverless infrastructure.
 
 ### Self-Hosted / Node.js Server
@@ -276,11 +249,9 @@ The `/api/contact` endpoint includes several layers of defense:
 
 ## Troubleshooting
 
-- **Contact Form returns `500 Internal Server Error`**:
-  - Verify your `SMTP_USER` and `SMTP_PASS` (or `RESEND_API_KEY`) in `.env.local`.
-  - For Gmail SMTP, generate a **16-character App Password** under Google Account &rarr; Security &rarr; 2-Step Verification.
-- **Contact Form returns `429 Too Many Requests`**:
-  - You exceeded 5 submissions within 10 minutes from the same IP address. Wait for the rate-limit window to expire.
+- **Contact Form fails or times out**:
+  - Check network connectivity or browser privacy/ad-blocker extensions that may block requests to Formspree.
+  - Ensure your Formspree form configuration is active and email notifications are verified in your Formspree dashboard.
 - **Port Conflict on 3000**:
   - Start Next.js on an alternate port with `npx next dev -p 3001`.
 

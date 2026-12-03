@@ -9,13 +9,11 @@ import { DEVELOPER_INFO } from "@/data/portfolioData";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 
 export default function WorkPageClient() {
-  const { projects, t } = usePortfolio();
+  const { projects, t, language } = usePortfolio();
 
   return (
     <main className="work-page-main relative min-h-screen bg-[#F8FAFC] dark:bg-[#00081C] text-slate-900 dark:text-white pt-24 sm:pt-32 selection:bg-[#0067FE] selection:text-white overflow-hidden">
-      {/* =========================================================================
-          BACKGROUND ARCHITECTURAL DOT GRID PATTERN (Attachment 1 Blueprint)
-          ========================================================================= */}
+      {/* Background dot grid */}
       <div
         className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-[0.035]"
         style={{
@@ -35,9 +33,7 @@ export default function WorkPageClient() {
         aria-hidden="true"
       />
 
-      {/* =========================================================================
-          EDITORIAL PAGE HERO HEADER
-          ========================================================================= */}
+      {/* Page Hero Header */}
       <section className="relative z-10 border-b border-[#D8E3F0] dark:border-[#1E3A5F] pb-14 sm:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb Navigation & System Status Pill */}
@@ -59,7 +55,7 @@ export default function WorkPageClient() {
           {/* Title & Editorial Premise */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8">
-              {/* Section Sub-Tag (Attachment 1: "02 — CURATED CASE STUDIES & PRODUCTION SYSTEMS") */}
+              {/* Section label */}
               <div className="flex items-center gap-2.5 mb-4">
                 <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#0067FE] dark:text-[#38BDF8] font-bold">
                   {t.workPage.sectionNum}
@@ -91,7 +87,7 @@ export default function WorkPageClient() {
                   <span>{t.workPage.totalSystems}</span>
                 </span>
                 <span className="font-display text-base font-bold text-[#0067FE] dark:text-[#38BDF8]">
-                  0{projects.length} CASES
+                  {language === "hi" ? `0${projects.length} केस` : `0${projects.length} CASES`}
                 </span>
               </div>
 
@@ -119,19 +115,15 @@ export default function WorkPageClient() {
         </div>
       </section>
 
-      {/* =========================================================================
-          INTERACTIVE PROJECT GALLERY & EXPLORER
-          ========================================================================= */}
+      {/* Interactive Project Gallery */}
       <WorkGallery projects={projects} />
 
-      {/* =========================================================================
-          BOTTOM CONVERSION SECTION
-          ========================================================================= */}
+      {/* Bottom CTA Section */}
       <section className="relative z-10 border-t border-[#D8E3F0] dark:border-[#1E3A5F] py-20 bg-slate-100/70 dark:bg-[#0D1D3A]/60">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-[#07152F] border border-blue-200 dark:border-[#1E3A5F] font-mono text-[11px] uppercase tracking-widest text-[#0067FE] dark:text-[#38BDF8] font-bold mb-4">
             <Sparkles className="w-3 h-3 text-[#0067FE] dark:text-[#38BDF8]" />
-            <span>START A CONVERSATION</span>
+            <span>{language === "hi" ? "बातचीत शुरू करें" : "START A CONVERSATION"}</span>
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-slate-900 dark:text-white">

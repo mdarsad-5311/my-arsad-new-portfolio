@@ -42,7 +42,7 @@ function getVisitorMapsUrl(loc: VisitorLocation): string {
 }
 
 export default function Footer() {
-  const { t, visitorLocation, detectGpsLocation } = usePortfolio();
+  const { t, language, visitorLocation, detectGpsLocation } = usePortfolio();
   const [istTime, setIstTime] = useState<string>("");
 
   useEffect(() => {
@@ -94,7 +94,7 @@ export default function Footer() {
         aria-hidden="true"
       />
 
-      {/* Attachment-inspired Bottom Backlight Floor Reflection Pool */}
+      {/* Bottom radial glow */}
       <div
         className="absolute bottom-0 inset-x-0 h-64 pointer-events-none select-none"
         style={{
@@ -143,7 +143,7 @@ export default function Footer() {
               className="group inline-flex items-center shrink-0 mb-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded-sm transition-opacity hover:opacity-90"
               aria-label="MD ARSAD — Full-Stack Engineer"
             >
-              <Logo height={52} />
+              <Logo height={52} priority={false} />
             </Link>
 
             <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mb-3">
@@ -228,7 +228,7 @@ export default function Footer() {
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                       </span>
-                      Auto-Caught Location:
+                      {language === "hi" ? "अनुमानित स्थान:" : "Auto-Caught Location:"}
                     </span>
                     <button
                       type="button"
@@ -245,9 +245,15 @@ export default function Footer() {
                       } ${visitorLocation.loading && visitorLocation.source === "gps" ? "opacity-60 cursor-not-allowed" : ""}`}
                     >
                       {visitorLocation.loading && visitorLocation.source === "gps"
-                        ? "Scanning..."
+                        ? language === "hi"
+                          ? "स्कैन..."
+                          : "Scanning..."
                         : visitorLocation.source === "gps"
-                        ? "GPS Active"
+                        ? language === "hi"
+                          ? "GPS सक्रिय"
+                          : "GPS Active"
+                        : language === "hi"
+                        ? "GPS स्कैन"
                         : "GPS Scan"}
                     </button>
                   </div>
@@ -261,7 +267,9 @@ export default function Footer() {
                   >
                     <span className="font-semibold text-xs flex items-center gap-1.5 truncate">
                       {visitorLocation.loading ? (
-                        <span className="animate-pulse text-[#38BDF8]">Catching live location...</span>
+                        <span className="animate-pulse text-[#38BDF8]">
+                          {language === "hi" ? "लोकेशन जांची जा रही है..." : "Catching live location..."}
+                        </span>
                       ) : (
                         <>
                           <span className="text-white group-hover/live:text-[#38BDF8] truncate">

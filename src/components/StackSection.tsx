@@ -99,6 +99,7 @@ export default function StackSection() {
                         <button
                           key={tech.name}
                           type="button"
+                          aria-pressed={isSelected}
                           onMouseEnter={() => setSelectedTech(tech.name)}
                           onClick={() => setSelectedTech(tech.name)}
                           className={`px-3.5 py-2 sm:px-4 sm:py-2.5 font-mono text-xs sm:text-sm tracking-wider uppercase transition-all duration-200 motion-reduce:transition-none border text-left flex items-center justify-between gap-3 rounded-lg cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#38BDF8] ${

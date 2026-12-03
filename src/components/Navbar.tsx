@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X, MapPin, Sun, Moon } from "lucide-react";
@@ -25,6 +25,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const [istTime, setIstTime] = useState<string>("");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const updateTime = () => {
@@ -43,28 +44,25 @@ export default function Navbar() {
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 25);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   const currentActiveSection =
-    pathname === "/work"
+    pathname === "/work" || pathname.startsWith("/work/")
       ? "work"
       : pathname === "/services"
       ? "services"
       : activeSection;
 
-  // Active section observer
+  // Track header scroll elevation and active homepage section via a single rAF-throttled listener
   useEffect(() => {
-    if (pathname === "/work" || pathname === "/services") return;
-
+    const isSubpage = pathname === "/work" || pathname.startsWith("/work/") || pathname === "/services";
     const sectionIds = ["home", "work", "services", "why-me", "workflow", "about", "experience", "stack", "contact"];
-    const handleScrollActive = () => {
+    let rafId = 0;
+
+    const updateOnScroll = () => {
+      rafId = 0;
+      setScrolled(window.scrollY > 25);
+
+      if (isSubpage) return;
+
       const scrollPosition = window.scrollY + 160;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i]);
@@ -76,14 +74,27 @@ export default function Navbar() {
       setActiveSection("home");
     };
 
-    window.addEventListener("scroll", handleScrollActive, { passive: true });
-    return () => window.removeEventListener("scroll", handleScrollActive);
+    const handleScroll = () => {
+      if (rafId === 0) {
+        rafId = requestAnimationFrame(updateOnScroll);
+      }
+    };
+
+    updateOnScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== 0) cancelAnimationFrame(rafId);
+    };
   }, [pathname]);
 
   // Close mobile drawer on Escape key or resize
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key === "Escape" && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        requestAnimationFrame(() => menuButtonRef.current?.focus());
+      }
     };
     const handleResize = () => {
       if (window.innerWidth >= 1024) setMobileMenuOpen(false);
@@ -94,7 +105,7 @@ export default function Navbar() {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", handleResize);
     };
-  }, []);
+  }, [mobileMenuOpen]);
 
   // Prevent background scroll when mobile menu is open
   useEffect(() => {
@@ -128,7 +139,7 @@ export default function Navbar() {
       */}
       <header
         className={`fixed top-0 inset-x-0 z-50 pointer-events-none transition-all duration-300 ${
-          scrolled ? "pt-2 sm:pt-2.5 px-3 sm:px-6" : "pt-3 sm:pt-4 px-3 sm:px-6 lg:px-8"
+          scrolled ? "header-scrolled pt-2 sm:pt-2.5 px-3 sm:px-6" : "pt-3 sm:pt-4 px-3 sm:px-6 lg:px-8"
         }`}
       >
         <div className="max-w-7xl mx-auto w-full">
@@ -263,6 +274,7 @@ export default function Navbar() {
 
               {/* Mobile Menu Button */}
               <button
+                ref={menuButtonRef}
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="size-9 sm:size-10 inline-flex items-center justify-center rounded-full border border-white/10 bg-[#0D1D3A]/80 backdrop-blur-md text-white hover:text-[#38BDF8] hover:border-[#38BDF8]/50 transition-all duration-200 lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
@@ -284,10 +296,14 @@ export default function Navbar() {
       {/* Refined Animated Mobile Menu */}
       <div
         id="mobile-navigation"
+        role="dialog"
+        aria-modal={mobileMenuOpen}
+        aria-label="Mobile Navigation"
+        inert={!mobileMenuOpen ? true : undefined}
         className={`fixed inset-0 z-40 bg-[#00081C]/96 backdrop-blur-2xl transition-all duration-300 ease-out lg:hidden flex flex-col justify-between p-6 pt-24 ${
           mobileMenuOpen
-            ? "opacity-100 pointer-events-auto translate-y-0"
-            : "opacity-0 pointer-events-none -translate-y-4"
+            ? "opacity-100 pointer-events-auto translate-y-0 visible"
+            : "opacity-0 pointer-events-none -translate-y-4 invisible"
         }`}
         aria-hidden={!mobileMenuOpen}
       >
@@ -296,12 +312,12 @@ export default function Navbar() {
             <div className="flex items-center gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#38BDF8]" />
               <span className="font-mono text-xs text-white font-semibold uppercase tracking-wider">
-                NASHIK, MH &bull; {istTime || "IST"}
+                {t.navbar.location} &bull; {istTime || "IST"}
               </span>
             </div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-mono tracking-wider uppercase bg-[#0D1D3A] text-[#38BDF8] rounded-full border border-[#38BDF8]/30">
               <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
-              AVAILABLE
+              {t.navbar.available}
             </span>
           </div>
 

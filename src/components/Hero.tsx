@@ -8,7 +8,7 @@ import { GithubIcon, LinkedinIcon, WhatsAppIcon } from "@/components/SocialIcons
 import { usePortfolio } from "@/context/PortfolioContext";
 
 export default function Hero() {
-  const { t } = usePortfolio();
+  const { t, language } = usePortfolio();
 
   return (
     <section
@@ -66,7 +66,7 @@ export default function Hero() {
       {/* Main Content Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col">
-          {/* STEP 1: SMALL LABEL — "MD ARSAD / SOFTWARE ENGINEER" */}
+          {/* Role and Location Pill */}
           <div className="hero-animate-fade-1 flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6 sm:mb-8 font-mono text-xs sm:text-[13px] tracking-[0.24em] uppercase">
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#0D1D3A]/90 text-white border border-[#1E3A5F] font-semibold rounded-md shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
@@ -85,11 +85,13 @@ export default function Hero() {
               className="hidden md:inline-flex items-center gap-1.5 text-[#94A3B8] hover:text-[#38BDF8] transition-colors text-xs font-normal tracking-wider normal-case font-body cursor-pointer group"
             >
               <MapPin className="w-3.5 h-3.5 text-[#38BDF8] group-hover:scale-110 transition-transform" />
-              <span className="group-hover:underline underline-offset-4">Nashik, Maharashtra, India</span>
+              <span className="group-hover:underline underline-offset-4">
+                {language === "hi" ? "नासिक, महाराष्ट्र, भारत" : DEVELOPER_INFO.location}
+              </span>
             </a>
           </div>
 
-          {/* STEP 2: GIANT TYPOGRAPHIC HEADLINE — "FULL-STACK ENGINEER." */}
+          {/* Main Display Headline */}
           <h1 className="font-display text-[clamp(2.6rem,11vw,9.2rem)] font-bold uppercase leading-[0.88] tracking-[-0.035em] text-white select-none">
             <span className="block hero-animate-fade-2 text-white">
               {t.hero.headingLine1}
@@ -99,7 +101,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          {/* STEP 3 & 4: STATEMENT + CTA ROW + AVAILABILITY */}
+          {/* Value Statement, CTAs, and Technical Pillars */}
           <div className="mt-8 sm:mt-12 lg:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pt-6 border-t border-[#1E3A5F]/40">
             {/* Left: Short Client-Focused Statement */}
             <div className="lg:col-span-7 hero-animate-fade-4 flex flex-col gap-4">
@@ -155,7 +157,7 @@ export default function Hero() {
 
             {/* Right: CTA Row & Technical Pillars */}
             <div className="lg:col-span-5 flex flex-col justify-end gap-6 hero-animate-fade-5">
-              {/* STEP 4: CTA ROW — START A PROJECT & VIEW MY WORK */}
+              {/* CTA Actions */}
               <div className="flex flex-wrap items-center gap-3 sm:gap-3.5">
                 <Link
                   href="#contact"
@@ -174,7 +176,7 @@ export default function Hero() {
                 </Link>
               </div>
 
-              {/* STEP 5: SMALL AVAILABILITY & TECHNICAL SPECIFICATION STRIP */}
+              {/* Availability and Technical Pillars Strip */}
               <div className="pt-5 border-t border-[#1E3A5F]/70 flex flex-col gap-3 font-mono text-xs">
                 <div className="flex items-center justify-between text-[#94A3B8]">
                   <span className="flex items-center gap-2 text-white font-semibold tracking-wider uppercase text-[11px]">

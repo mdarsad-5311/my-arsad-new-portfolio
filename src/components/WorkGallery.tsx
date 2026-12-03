@@ -31,6 +31,7 @@ const PROJECT_DOMAINS: Record<string, string> = {
   "daania-skincare": "mdarsad5311.pythonanywhere.com",
   "educareer360": "career360-zeta.vercel.app",
   "freshly-grocery-app": "expo.dev",
+  "freshveg-delivery-app": "github.com/mdarsad-5311/VegDeliveryApp",
 };
 
 export default function WorkGallery({ projects: initialProjects }: WorkGalleryProps) {
@@ -109,9 +110,7 @@ export default function WorkGallery({ projects: initialProjects }: WorkGalleryPr
   return (
     <section className="py-12 sm:py-20 work-gallery-section" aria-label="Work Gallery">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* =========================================================================
-            INTERACTIVE CONTROLS BAR: CATEGORY, TECH, SEARCH & VIEW SWITCHER
-            ========================================================================= */}
+        {/* Controls Bar: Category, Tech, Search & View Switcher */}
         <div className="flex flex-col gap-6 pb-10 sm:pb-14 border-b border-[#D8E3F0] dark:border-[#1E3A5F]/70">
           {/* Top Row: Search input + View switcher */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -278,9 +277,7 @@ export default function WorkGallery({ projects: initialProjects }: WorkGalleryPr
           </div>
         </div>
 
-        {/* =========================================================================
-            EMPTY STATE (If no projects match query)
-            ========================================================================= */}
+        {/* Empty State */}
         {filteredProjects.length === 0 && (
           <div className="py-24 text-center">
             <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 dark:bg-[#0D1D3A] border border-blue-200 dark:border-[#1E3A5F] text-[#0067FE] dark:text-[#38BDF8] mb-4">
@@ -305,9 +302,7 @@ export default function WorkGallery({ projects: initialProjects }: WorkGalleryPr
           </div>
         )}
 
-        {/* =========================================================================
-            VIEW MODE A: MONUMENTAL EDITORIAL SHOWCASE (Matching Attachment 1 & 2)
-            ========================================================================= */}
+        {/* Editorial Showcase View */}
         {viewMode === "showcase" && filteredProjects.length > 0 && (
           <div className="mt-14 sm:mt-20 flex flex-col gap-24 sm:gap-32">
             {filteredProjects.map((project, index) => {
@@ -351,11 +346,7 @@ export default function WorkGallery({ projects: initialProjects }: WorkGalleryPr
                       </p>
                     </div>
 
-                    {/* =========================================================================
-                        BROWSER WINDOW FRAME MOCKUP (Attachment 2 Blueprint)
-                        - Top window chrome with macOS control dots & URL address bar
-                        - Crisp white container with subtle border & depth shadow
-                        ========================================================================= */}
+                    {/* Browser Frame Mockup */}
                     <div className="relative rounded-2xl bg-white dark:bg-[#0D1D3A] border border-slate-200 dark:border-[#1E3A5F]/80 shadow-[0_16px_45px_rgba(0,102,254,0.08)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.55)] group-hover:border-[#0067FE]/50 dark:group-hover:border-[#38BDF8]/50 transition-all duration-500 overflow-hidden">
                       {/* Browser Chrome Header Bar */}
                       <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-slate-100/90 dark:bg-[#07152F] border-b border-slate-200 dark:border-[#1E3A5F]/70">
@@ -510,9 +501,7 @@ export default function WorkGallery({ projects: initialProjects }: WorkGalleryPr
           </div>
         )}
 
-        {/* =========================================================================
-            VIEW MODE B: ARCHITECTURE MATRIX / 2-COLUMN GRID VIEW
-            ========================================================================= */}
+        {/* 2-Column Grid View */}
         {viewMode === "grid" && filteredProjects.length > 0 && (
           <div className="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12">
             {filteredProjects.map((project, index) => {

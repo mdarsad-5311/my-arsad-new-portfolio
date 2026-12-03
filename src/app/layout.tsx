@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono, Rajdhani, Poppins } from "next/font/google";
-import { SITE_CONFIG } from "@/data/portfolioData";
+import { DEVELOPER_INFO, SITE_CONFIG } from "@/data/portfolioData";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -84,14 +84,14 @@ export const metadata: Metadata = {
     title: "MD ARSAD — Full-Stack Engineer",
     description:
       "Full-stack engineer building modern, scalable web applications with Next.js, TypeScript, and Django.",
-    creator: "@mdarsad_dev",
+    ...(DEVELOPER_INFO.twitter ? { creator: DEVELOPER_INFO.twitter } : {}),
     images: ["/projects/al-umaima-ecommerce.png"],
   },
   icons: {
     icon: [
-      { url: "/logo1.png" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico" },
+      { url: "/logo1.png" },
     ],
     apple: [{ url: "/logo1.png" }],
   },
@@ -118,7 +118,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolageGrotesque.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${rajdhani.variable} ${poppins.variable} h-full antialiased scroll-smooth`}
+      className={`${bricolageGrotesque.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${rajdhani.variable} ${poppins.variable} h-full antialiased`}
     >
       <head>
         <script

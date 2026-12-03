@@ -1,11 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, CheckCircle2, AlertCircle, Loader2, Mail, MapPin, Globe, Clock, Copy, Check, ChevronDown } from "lucide-react";
 import { DEVELOPER_INFO } from "@/data/portfolioData";
 import { GithubIcon, LinkedinIcon, WhatsAppIcon } from "@/components/SocialIcons";
 import LocationCard from "@/components/LocationCard";
 import { usePortfolio } from "@/context/PortfolioContext";
+
+const FORMSPREE_ENDPOINT =
+  process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() || "https://formspree.io/f/mljgddek";
+const MIN_HUMAN_SUBMIT_MS = 800;
+const REQUEST_TIMEOUT_MS = 15000;
 
 export default function ContactSection() {
   const { t } = usePortfolio();
@@ -35,6 +40,11 @@ export default function ContactSection() {
   } | null>(null);
   const [isCopied, setIsCopied] = useState(false);
   const [honeypot, setHoneypot] = useState("");
+  const formInitTsRef = useRef<number>(0);
+
+  useEffect(() => {
+    formInitTsRef.current = Date.now();
+  }, []);
 
 
   const projectTypes = [
@@ -93,11 +103,24 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setErrorMessage("");
 
     if (!validate()) return;
 
+    // Block automated bots silently without consuming Formspree quota
+    const elapsedSinceMount = formInitTsRef.current > 0 ? Date.now() - formInitTsRef.current : MIN_HUMAN_SUBMIT_MS;
+    if (honeypot.trim().length > 0 || elapsedSinceMount < MIN_HUMAN_SUBMIT_MS) {
+      setSubmittedBrief({ ...formData });
+      setIsSuccess(true);
+      setHoneypot("");
+      setErrors({});
+      return;
+    }
+
     setIsSubmitting(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
     try {
       const payload: Record<string, string> = {
@@ -115,23 +138,43 @@ export default function ContactSection() {
         payload.company = formData.company.trim();
       }
 
-      const response = await fetch("https://formspree.io/f/mljgddek", {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         if (data && Array.isArray(data.errors) && data.errors.length > 0) {
-          const formspreeError = data.errors.map((err: { field?: string; message?: string }) => err.message).filter(Boolean).join(". ");
-          throw new Error(formspreeError || "Failed to submit form to Formspree.");
+          const serverFieldErrors: Record<string, string> = {};
+          const messages: string[] = [];
+
+          for (const err of data.errors as Array<{ field?: string; message?: string }>) {
+            if (err.field && err.message && ["name", "email", "message"].includes(err.field)) {
+              serverFieldErrors[err.field] = err.message;
+            }
+            if (err.message) {
+              messages.push(err.message);
+            }
+          }
+
+          if (Object.keys(serverFieldErrors).length > 0) {
+            setErrors((prev) => ({ ...prev, ...serverFieldErrors }));
+          }
+
+          throw new Error(messages.join(". ") || "Unable to send enquiry at this moment. Please try again or email directly.");
         }
-        throw new Error(data.error || "Failed to submit form to Formspree.");
+
+        throw new Error(
+          (typeof data?.error === "string" && data.error) ||
+            "Unable to send enquiry at this moment. Please try again or email directly."
+        );
       }
 
       setSubmittedBrief({ ...formData });
@@ -145,11 +188,20 @@ export default function ContactSection() {
         budget: "Under ₹25,000",
         message: "",
       });
+      setHoneypot("");
       setErrors({});
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "An error occurred while submitting. Please try again or email directly.";
-      setErrorMessage(msg);
+      if (err instanceof Error && err.name === "AbortError") {
+        setErrorMessage("Request timed out. Please check your connection and try again or email directly.");
+      } else {
+        const msg =
+          err instanceof Error
+            ? err.message
+            : "An error occurred while submitting. Please try again or email directly.";
+        setErrorMessage(msg);
+      }
     } finally {
+      clearTimeout(timeoutId);
       setIsSubmitting(false);
     }
   };
@@ -389,6 +441,8 @@ export default function ContactSection() {
                     onClick={() => {
                       setIsSuccess(false);
                       setErrorMessage("");
+                      setHoneypot("");
+                      formInitTsRef.current = Date.now();
                     }}
                     className="mt-2 text-xs font-mono text-[#94A3B8] hover:text-white underline underline-offset-4 transition-colors"
                   >

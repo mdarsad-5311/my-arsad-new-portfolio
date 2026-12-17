@@ -49,7 +49,7 @@ export const DEVELOPER_INFO = {
   status: "AVAILABLE FOR PROJECTS",
   heroHeadingLine1: "FULL-STACK",
   heroHeadingLine2: "ENGINEER",
-  heroTagline: "I build scalable websites, SaaS platforms, dashboards and custom digital systems for modern businesses.",
+  heroTagline: "I build scalable business websites, e-commerce platforms, SaaS applications, mobile apps, and custom admin dashboards.",
   summary:
     "Full-stack engineer based in Nashik, Maharashtra, India, building modern, scalable and high-performance web applications using React, Next.js, TypeScript and Django. Focused on turning complex business requirements into elegant digital systems.",
 
@@ -205,7 +205,7 @@ export const PROJECTS: ProjectItem[] = [
     role: "Full-Stack Architecture & Engineering",
     projectType: "Full-Stack Production System",
     liveUrl: "https://ai-frontend-smoky-xi.vercel.app/",
-    githubUrl: "https://github.com/mdarsad-5311/docusense-ai",
+    githubUrl: "https://github.com/mdarsad-5311/AI-FRONTEND",
     featured: true,
     overview:
       "DocuSense AI is a next-generation enterprise document intelligence platform engineered for legal, compliance, and procurement teams. Designed to instantly audit complex MSAs, SLAs, SaaS agreements, and technical contracts, the system extracts high-risk clauses, uncapped indemnities, and governing law variances with deterministic precision through an intuitive 3-column synchronized workspace.",
@@ -287,7 +287,7 @@ export const PROJECTS: ProjectItem[] = [
     role: "Full-Stack & Observability Architecture",
     projectType: "Full-Stack Production System",
     liveUrl: "https://nexus-metrics-coral.vercel.app/",
-    githubUrl: "https://github.com/mdarsad-5311/nexus-metrics",
+    githubUrl: "https://github.com/mdarsad-5311/NexusMetrics",
     featured: true,
     overview:
       "NexusMetrics is a modern, production-grade Cloud Infrastructure & SRE Operations Dashboard engineered to monitor API performance, microservice cluster health, regional latency, pod deployments, and database pool connections from a unified command center. Designed for DevOps and Site Reliability Engineering teams, it couples high-frequency telemetry cards with interactive latency distribution charts and deep service diagnostics.",
@@ -1075,7 +1075,7 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     role: "Core UI Component Library",
     description:
       "Component lifecycle, custom hooks, Server Components, suspense boundaries, and optimistic UI state management.",
-    whereUsed: "QuickCart E-Commerce, EduManage Academic Platform, DevPortfolio",
+    whereUsed: "AL-UMAIMA, DocuSense AI, NexusMetrics, EduCareer360",
     highlight: true,
   },
   {
@@ -1084,7 +1084,7 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     role: "Production App Framework",
     description:
       "App Router, Server-Side Rendering (SSR), Incremental Static Regeneration (ISR), static generation, and Route Handlers.",
-    whereUsed: "QuickCart Platform, ApexStudio Portfolio, CloudOps SaaS",
+    whereUsed: "AL-UMAIMA, DocuSense AI, NexusMetrics, KALYCOR.",
     highlight: true,
   },
   {
@@ -1128,7 +1128,7 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     role: "Web Application Framework",
     description:
       "Enterprise framework architecture, secure authentication, ORM data relationships, and administrative tooling.",
-    whereUsed: "EduManage System, TaskFlow Engine, secure relational persistence",
+    whereUsed: "Daania Skincare, DocuSense AI, FreshVeg Backend",
     highlight: true,
   },
   {
@@ -1137,7 +1137,7 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     role: "API Architecture Toolkit",
     description:
       "Serializers, viewsets, token authentication, pagination, input validation, and structured JSON endpoints.",
-    whereUsed: "Decoupled REST APIs for multi-client dashboards and mobile-ready feeds",
+    whereUsed: "Decoupled REST APIs for Freshly, FreshVeg, and DocuSense AI",
     highlight: true,
   },
   {
@@ -1154,7 +1154,7 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     role: "Relational Database",
     description:
       "Relational schema design, foreign keys, table constraints, indices, and structured relational queries.",
-    whereUsed: "Primary production datastore for EduManage, QuickCart, and user entities",
+    whereUsed: "Primary production datastore for Daania Skincare, DocuSense AI, and FreshVeg",
     highlight: true,
   },
   {

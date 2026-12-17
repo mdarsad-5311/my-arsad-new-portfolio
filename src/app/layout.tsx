@@ -143,6 +143,35 @@ export default function RootLayout({
             `,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  name: DEVELOPER_INFO.name,
+                  jobTitle: DEVELOPER_INFO.title,
+                  url: SITE_CONFIG.siteUrl,
+                  sameAs: [DEVELOPER_INFO.github, DEVELOPER_INFO.linkedin],
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: DEVELOPER_INFO.city,
+                    addressRegion: DEVELOPER_INFO.state,
+                    addressCountry: DEVELOPER_INFO.country,
+                  },
+                },
+                {
+                  "@type": "WebSite",
+                  name: DEVELOPER_INFO.technicalIdentity,
+                  url: SITE_CONFIG.siteUrl,
+                  description: SITE_CONFIG.description,
+                },
+              ],
+            }),
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col bg-[#00081C] text-white selection:bg-[#2563EB] selection:text-white relative">
         <PortfolioProvider>

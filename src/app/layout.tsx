@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono, Rajdhani, Poppins } from "next/font/google";
 import { DEVELOPER_INFO, SITE_CONFIG } from "@/data/portfolioData";
+import ArsadAILoader from "@/components/ArsadAILoader";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -187,6 +188,7 @@ export default function RootLayout({
           <div className="relative z-10 flex flex-col min-h-full">
             {children}
           </div>
+          <ArsadAILoader />
         </PortfolioProvider>
       </body>
     </html>

@@ -50,3 +50,6 @@ scratch/
 reports/
 .gemini/
 .agents/
+
+.vercel
+.env*
